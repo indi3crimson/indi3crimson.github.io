@@ -1,5 +1,6 @@
 import * as T from '../vendor/three.js';
 import { LOOK } from './themes.js';
+import { sound } from './sound.js';
 
 /** One renderer shared by every world: scene, themed materials, input and the frame loop. */
 export function createStage(canvas, ui) {
@@ -26,7 +27,7 @@ export function createStage(canvas, ui) {
   const contrast = (c) => (.2126 * c.r + .7152 * c.g + .0722 * c.b > .3 ? new T.Color('#1a1014') : new T.Color('#fff6f4'));
 
   const stage = {
-    T, ui, camera, renderer, css, keys: new Set(), usesKeys: false,
+    T, ui, sound, camera, renderer, css, keys: new Set(), usesKeys: false,
     scene: null, width: 1, height: 1,
     coarse: matchMedia('(pointer: coarse)').matches,
     calm: matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -66,6 +67,17 @@ export function createStage(canvas, ui) {
       const round = new T.RoundedBoxGeometry(w, h, d, 3, Math.min(w, h, d) * .09);
       m.add(new T.LineSegments(new T.EdgesGeometry(sharp), stage.flat(role, {}, T.LineBasicMaterial)));
       stage.onTheme((look) => { m.geometry = look.flat || look.edges ? sharp : round; m.children[0].visible = !!look.edges });
+      m.castShadow = m.receiveShadow = true;
+      return m;
+    },
+    /** Side profile of [z, y] points, extruded to a width along x. */
+    slab(points, width, role, bevel = .06) {
+      const outline = new T.Shape(points.map(([z, y]) => new T.Vector2(-z, y)));
+      const geo = new T.ExtrudeGeometry(outline, { depth: width - bevel * 2, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3 })
+        .translate(0, 0, bevel - width / 2).rotateY(Math.PI / 2);
+      const m = new T.Mesh(geo, stage.mat(role));
+      m.add(new T.LineSegments(new T.EdgesGeometry(geo, 40), stage.flat(role, {}, T.LineBasicMaterial)));
+      stage.onTheme((look) => { m.children[0].visible = !!look.edges });
       m.castShadow = m.receiveShadow = true;
       return m;
     },
@@ -154,6 +166,7 @@ export function createStage(canvas, ui) {
       renderer.setAnimationLoop(null);
       world?.dispose?.();
       world = null;
+      sound.hush();
       stage.keys.clear();
       stage.scene?.traverse((o) => {
         o.geometry?.dispose();
@@ -187,7 +200,7 @@ export function createStage(canvas, ui) {
     world?.resize?.();
   }
   new ResizeObserver(resize).observe(canvas);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (!visible) stage.keys.clear() }).observe(canvas);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (!visible) { stage.keys.clear(); sound.hush() } }).observe(canvas);
 
   // --- Pointer: one active pointer, with taps told apart from drags --------
   let active = null, from, at;

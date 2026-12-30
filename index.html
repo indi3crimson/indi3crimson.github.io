@@ -7,6 +7,12 @@
 <meta name="description" content="Senior Flutter engineer in Gurugram, India. Explore my work through four physics worlds, or just scroll.">
 <meta property="og:title" content="Prashant Maharana, Senior Flutter Engineer">
 <meta property="og:description" content="Four physics worlds and the work behind them.">
+<meta property="og:image" content="https://indi3crimson.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prashant Maharana, with skill and project blocks flying apart">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://indi3crimson.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23e11d48'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,6 +31,7 @@
     <a href="#skills">Skills</a>
     <a href="#contact">Contact</a>
   </nav>
+  <button class="sound" type="button" aria-pressed="false">Sound</button>
   <fieldset class="themes">
     <legend class="sr">Theme</legend>
     <label title="Dark crimson"><input type="radio" name="theme" value="crimson"><span class="sr">Dark crimson</span></label>
@@ -40,7 +47,7 @@
   <div class="menu">
     <div class="intro">
       <h1>Prashant Maharana</h1>
-      <p>Senior Flutter engineer in Gurugram, India. Pick a world and break something, or scroll down for the work.</p>
+      <p>Senior Flutter engineer in Gurugram, India. Pick a world and break something, or scroll down for the work. You can also <a href="#try">run my Flutter app</a> right here.</p>
     </div>
     <ul class="worlds">
       <li><a href="#playground">
@@ -59,6 +66,7 @@
   </div>
 
   <p class="status" role="status"></p>
+  <p class="score"></p>
 
   <div class="hud">
     <p class="help"></p>
@@ -81,16 +89,19 @@
         <h3>Akbar Travels</h3>
         <p class="meta">Flutter, at Kellton</p>
         <p>A travel booking app with more than a million downloads. I led its UI and UX modernisation end to end and helped set the mobile architecture it runs on.</p>
+        <p class="go"><a href="https://play.google.com/store/apps/details?id=com.akbartravel.AkbarTravels">Google Play</a> <a href="https://apps.apple.com/in/app/id955378983">App Store</a></p>
       </article>
       <article id="sasai" data-project="Sasai Fintech" class="wide">
         <h3>Sasai Fintech</h3>
         <p class="meta">Flutter, at Kellton</p>
         <p>Payments at scale: state management and API layers supporting 500K+ transactions a month, with biometric sign-in, QR scanning and secure payment flows. Transaction failures came down by 10%.</p>
+        <p class="go"><a href="https://play.google.com/store/apps/developer?id=Sasai+Fintech">Sasai apps on Google Play</a></p>
       </article>
       <article id="levelup" data-project="LevelUp Daily">
         <h3>LevelUp Daily</h3>
         <p class="meta">Flutter, Drift. In progress</p>
         <p>A gamified activity tracker for Android, with themed profiles for jogging, cycling, sports, office attendance and anything you make up. Everything stays on the phone.</p>
+        <p class="go"><a href="#try">Run it here</a></p>
       </article>
       <article id="morshop" data-project="MorShop">
         <h3>MorShop</h3>
@@ -112,6 +123,21 @@
         <p class="meta">JavaFX, MySQL. 2018</p>
         <p>A desktop app for tracking activities, schedules and time. Where it all started.</p>
       </article>
+    </div>
+  </section>
+
+  <section id="try">
+    <h2>Try LevelUp Daily</h2>
+    <div class="phone"><button type="button"><img src="shots/levelup-home.webp" width="390" height="800" alt="LevelUp Daily home screen" loading="lazy"><span>Run the app</span></button></div>
+    <div class="notes">
+      <p>This is the real Flutter app, compiled for the web and filled with two months of made-up activity. Tap around, start a timer, break a streak. Nothing is saved, so reloading starts it over.</p>
+      <h3>How it works</h3>
+      <ul>
+        <li><strong>XP is never stored.</strong> It is worked out from the activity records every time, so editing or deleting one corrects your level, streaks and quests by itself.</li>
+        <li><strong>Phone features sit behind two small files.</strong> For this demo I swapped in a browser stand-in for motion tracking. Steps and GPS stay at zero here.</li>
+        <li><strong>The database is SQLite, through Drift.</strong> On a phone it is a file. Here the same schema and queries run in memory.</li>
+      </ul>
+      <p>The first run downloads a few megabytes.</p>
     </div>
   </section>
 

@@ -3,7 +3,7 @@ import { projects, skills, ROLES } from '../content.js';
 
 export async function create(stage) {
   const { T, scene, camera } = stage;
-  const phys = await createPhysics();
+  const phys = await createPhysics((strength, mass) => stage.sound.thud(strength, .7 + Math.cbrt(mass) * .3));
   const { RAPIER, world } = phys;
   const narrow = stage.portrait, W = narrow ? 4 : 9, D = 5, H = 16;
 
@@ -53,7 +53,24 @@ export async function create(stage) {
     target.set(T.MathUtils.clamp(target.x, -W, W), T.MathUtils.clamp(target.y, .4, H - 1), T.MathUtils.clamp(target.z, -D, D));
   };
 
-  let floating = false;
+  let floating = false, tilting = false;
+  const pull = (x, y, z) => {
+    world.gravity = { x, y, z };
+    for (const { body } of phys.items) body.wakeUp();
+  };
+  // Gravity follows the phone: upright pulls down, flat pulls to the back wall.
+  const tilt = (e) => {
+    if (e.beta === null) return;
+    const b = T.MathUtils.degToRad(e.beta), g = T.MathUtils.degToRad(e.gamma), turn = T.MathUtils.degToRad(screen.orientation?.angle ?? 0);
+    const x = Math.sin(g) * Math.cos(b), y = -Math.sin(b);
+    pull(20 * (x * Math.cos(turn) - y * Math.sin(turn)), 20 * (x * Math.sin(turn) + y * Math.cos(turn)), -20 * Math.cos(b) * Math.cos(g));
+  };
+  const setTilt = async (want) => {
+    if (want && await globalThis.DeviceOrientationEvent.requestPermission?.() === 'denied') return;
+    tilting = want;
+    removeEventListener('deviceorientation', tilt);
+    if (want) addEventListener('deviceorientation', tilt); else pull(0, -20, 0);
+  };
   return {
     help: 'Drag anything to pick it up, then throw it. Tap a project to read about it.',
     actions: [
@@ -66,7 +83,9 @@ export async function create(stage) {
           body.applyTorqueImpulse({ x: dir.z * .15, y: 0, z: -dir.x * .15 }, true);
         }
       }],
+      ...(stage.coarse && globalThis.DeviceOrientationEvent ? [['Tilt', () => setTilt(!tilting)]] : []),
       ['Gravity', () => {
+        if (tilting) setTilt(false);
         floating = !floating;
         world.gravity = { x: 0, y: floating ? 0 : -20, z: 0 };
         for (const { body } of phys.items) {
@@ -116,6 +135,6 @@ export async function create(stage) {
       }
       phys.step(dt);
     },
-    dispose: phys.dispose,
+    dispose() { removeEventListener('deviceorientation', tilt); phys.dispose() },
   };
 }

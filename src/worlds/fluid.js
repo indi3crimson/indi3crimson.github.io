@@ -117,7 +117,7 @@ export async function create(stage) {
   }
   const next = () => { shape = (shape + 1) % SHAPES.length; spell() };
 
-  let queue = [], last = null, hue = 0, clock = 0;
+  let queue = [], last = null, hue = 0, clock = 0, energy = 0;
   const stir = (x, y, dx, dy, strength = 1) => queue.push({ x, y, dx, dy, strength });
   const burst = new T.Vector3();
 
@@ -135,9 +135,11 @@ export async function create(stage) {
     },
     down(p) {
       last = p;
+      stage.sound.thud(.6, 1.8);
       burst.set((p.x - .5) * aspect.value, .5 - p.y, 2.4);
     },
     move(p) {
+      if (last) energy = Math.min(1, energy + Math.hypot(p.x - last.x, p.y - last.y) * 3);
       if (last) stir(p.x, 1 - p.y, (p.x - last.x) * aspect.value, last.y - p.y);
       last = p;
     },
@@ -145,6 +147,8 @@ export async function create(stage) {
     step(dt) {
       delta.value = dt;
       clock += dt;
+      energy *= Math.exp(-2 * dt);
+      stage.sound.stream(energy);
       if (!stage.calm) {
         // Two slow stirrers keep it alive when nobody is touching it.
         for (const s of [0, 2.6]) {

@@ -82,7 +82,7 @@ export async function create(stage) {
     for (const b of [...bodies]) {
       const dist = b.p.length();
       if (dist < SUN_R + b.r * .5 || dist > FAR) {
-        if (dist < FAR) flare = 1;
+        if (dist < FAR) { flare = 1; stage.sound.thud(1, 2.5) }
         if (b.id) toOrbit(b); else remove(b);
       }
     }
@@ -93,6 +93,7 @@ export async function create(stage) {
       hit.v.multiplyScalar(hit.mu).addScaledVector(c.v, c.mu).divideScalar(hit.mu + c.mu);
       if (!hit.id) hit.mu += c.mu;
       hit.pop = 1;
+      stage.sound.ping(Math.round(12 - hit.r * 12));
       remove(c);
     }
   }
@@ -163,6 +164,7 @@ export async function create(stage) {
     },
     up(p, tap) {
       if (!aim) return;
+      if (!tap) stage.sound.whoosh();
       const { body, moved } = aim, v = launchV().clone(), at = aim.p;
       aim = null;
       path.visible = false;

@@ -1,5 +1,8 @@
+import { load, progress } from './load.js';
+import { sound } from './sound.js';
+
 const $ = (s) => document.querySelector(s);
-const hero = $('.hero'), status = $('.status'), prompt = $('.prompt'), pads = $('.pads'), dialog = $('#detail');
+const hero = $('.hero'), status = $('.status'), prompt = $('.prompt'), pads = $('.pads'), dialog = $('#detail'), score = $('.score');
 const WORLDS = ['playground', 'drive', 'fluid', 'orbit'];
 let stage, current, wanted;
 
@@ -8,6 +11,7 @@ const ui = {
   /** Shows the page's own markup for an id, so content is written once. */
   open(id) {
     const copy = document.getElementById(id).cloneNode(true);
+    copy.querySelectorAll('.phone').forEach((n) => n.remove());
     copy.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
     dialog.firstElementChild.replaceChildren(...copy.childNodes);
     stage.keys.clear();
@@ -18,6 +22,7 @@ const ui = {
     prompt.textContent = text ?? '';
     prompt.onclick = action;
   },
+  score(text = '') { score.textContent = text },
 };
 
 // --- Themes ----------------------------------------------------------------
@@ -43,11 +48,10 @@ async function start(name) {
   wanted = name;
   current = null;
   stage?.unmount();
-  setState('loading', 'Loading…');
+  setState('loading');
+  const ticker = setInterval(() => { if (wanted === name) status.textContent = `Loading ${progress(name)}%` }, 80);
   try {
-    const [{ createStage }, world] = await Promise.all([
-      import('./stage.js'), import(`./worlds/${name}.js`), document.fonts.load('700 40px Unbounded'),
-    ]);
+    const [{ createStage }, world] = await load(name).finally(() => clearInterval(ticker));
     if (wanted !== name) return;
     stage ??= createStage($('#stage'), ui);
     setState('playing');
@@ -70,6 +74,7 @@ async function start(name) {
 }
 
 function route() {
+  dialog.close(); // a link inside it may have brought us here
   const name = location.hash.slice(1);
   if (WORLDS.includes(name)) {
     scrollTo({ top: 0, behavior: 'instant' });
@@ -78,11 +83,29 @@ function route() {
     wanted = current = null;
     stage?.unmount();
     ui.prompt();
+    ui.score();
     setState('menu');
   }
 }
 addEventListener('hashchange', route);
 route();
+
+// Start fetching as soon as someone shows interest in a world.
+for (const link of document.querySelectorAll('.worlds a'))
+  for (const type of ['pointerenter', 'focus', 'touchstart'])
+    link.addEventListener(type, () => load(link.hash.slice(1)).catch(() => {}), { passive: true });
+
+// --- Sound -------------------------------------------------------------------
+const soundButton = $('.sound');
+soundButton.setAttribute('aria-pressed', sound.on);
+soundButton.onclick = () => soundButton.setAttribute('aria-pressed', sound.toggle());
+
+// --- The Flutter app, loaded only when asked for ----------------------------
+$('.phone button').onclick = (e) => {
+  const frame = Object.assign(document.createElement('iframe'), { src: 'levelup/', title: 'LevelUp Daily, running with sample data' });
+  e.currentTarget.replaceWith(frame);
+  frame.focus();
+};
 
 // --- Keyboard and touch pads -----------------------------------------------
 const GAME_KEYS = /^(Arrow(Up|Down|Left|Right)|Key[WASDR]|Space)$/;
