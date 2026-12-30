@@ -1,0 +1,140 @@
+@font-face { font-family: Unbounded; src: url(fonts/unbounded.woff2) format('woff2'); font-weight: 200 900; font-display: swap }
+@font-face { font-family: Figtree; src: url(fonts/figtree.woff2) format('woff2'); font-weight: 300 900; font-display: swap }
+
+/* The 3D scenes read these same variables, so a theme is defined once. */
+:root {
+  color-scheme: dark;
+  --bg: #14070b; --ground: #230d14; --ink: #ffe8ea; --soft: #c99aa2; --accent: #ff3b5f; --on-accent: #1b0509;
+  --c1: #e11d48; --c2: #7d1230; --c3: #f2b8a8; --c4: #4a1a2a; --c5: #d9c9c0;
+  --radius: 14px;
+}
+[data-theme=studio] {
+  color-scheme: light;
+  --bg: #e9ecf2; --ground: #dde2ea; --ink: #1a2030; --soft: #566078; --accent: #1f57e0; --on-accent: #fff;
+  --c1: #ff5a3c; --c2: #2f6bff; --c3: #ffc531; --c4: #17936a; --c5: #ffffff;
+  --radius: 22px;
+}
+[data-theme=neon] {
+  --bg: #080616; --ground: #0d0a24; --ink: #eae6ff; --soft: #9d95cf; --accent: #00e5ff; --on-accent: #04121a;
+  --c1: #ff2bd6; --c2: #00e5ff; --c3: #b6ff3b; --c4: #8a5bff; --c5: #ffb52b;
+  --radius: 3px;
+}
+[data-theme=lowpoly] {
+  color-scheme: light;
+  --bg: #a9dbe0; --ground: #7fb765; --ink: #213547; --soft: #3d5766; --accent: #b23417; --on-accent: #fff;
+  --c1: #ee6540; --c2: #2f7468; --c3: #f7c948; --c4: #65539a; --c5: #f6eddb;
+  --radius: 0px;
+}
+
+* { box-sizing: border-box; margin: 0 }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; background: var(--bg) }
+body { font: 400 1.0625rem/1.6 Figtree, system-ui, sans-serif; color: var(--ink); background: var(--bg) }
+h1, h2, h3, .brand, .worlds strong { font-family: Unbounded, system-ui, sans-serif; line-height: 1.1; text-wrap: balance }
+a { color: inherit }
+button { font: inherit; color: inherit; cursor: pointer }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+[hidden] { display: none !important }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.skip { position: fixed; z-index: 9; left: 1rem; top: -4rem; padding: .6rem 1rem; background: var(--accent); color: var(--on-accent) }
+.skip:focus { top: 1rem }
+
+.bar { position: fixed; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; gap: 1.5rem; padding: .8rem clamp(1rem, 4vw, 3rem); background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(10px) }
+.brand { font-weight: 700; font-size: .95rem; text-decoration: none }
+.bar nav { display: flex; gap: 1.25rem; margin-left: auto }
+.bar nav a { text-decoration: none; color: var(--soft); padding: .3rem 0 }
+.bar nav a:hover { color: var(--ink) }
+.themes { border: 0; padding: 0; display: flex; gap: .2rem }
+.themes label { display: grid; place-items: center; width: 32px; height: 32px; cursor: pointer }
+.themes input { appearance: none; width: 20px; height: 20px; border-radius: 50%; cursor: pointer; border: 2px solid var(--soft) }
+.themes input:checked { outline: 2px solid var(--ink); outline-offset: 2px }
+.themes [value=crimson] { background: linear-gradient(135deg, #e11d48 50%, #14070b 50%) }
+.themes [value=studio] { background: linear-gradient(135deg, #fff 50%, #2f6bff 50%) }
+.themes [value=neon] { background: linear-gradient(135deg, #ff2bd6 50%, #00e5ff 50%) }
+.themes [value=lowpoly] { background: linear-gradient(135deg, #f7c948 50%, #7fb765 50%) }
+
+.hero { position: relative; height: 100svh; min-height: 540px; overflow: hidden }
+#stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; visibility: hidden }
+#stage:focus-visible { outline-offset: -4px }
+.hero[data-state=playing] #stage { visibility: visible }
+.hero:not([data-state=menu]) .menu, .hero:not([data-state=playing]) .hud { display: none }
+.hero[data-state=menu], .hero[data-state=error] { height: auto; min-height: 100svh }
+
+.menu { min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; padding: 6.5rem clamp(1rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem) }
+h1 { font-weight: 800; font-size: clamp(2.3rem, 8.2vw, 7.5rem); letter-spacing: -.035em; line-height: .98 }
+.intro p { max-width: 34rem; margin-top: 1.4rem; font-size: 1.2rem; color: var(--soft) }
+.worlds { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem }
+.worlds a { display: flex; flex-direction: column; height: 100%; padding: 1rem 1.2rem 1.3rem; border-radius: var(--radius); background: var(--ground); text-decoration: none; transition: background .2s, translate .2s }
+.worlds a:hover, .worlds a:focus-visible { background: color-mix(in srgb, var(--ground), var(--c1) 22%); translate: 0 -4px }
+.worlds svg { width: 100%; max-height: 24vh; overflow: hidden }
+.worlds strong { font-size: 1.15rem; margin: .8rem 0 .35rem }
+.worlds span { color: var(--soft); line-height: 1.4 }
+[data-theme=lowpoly] .worlds span { color: var(--ink) }
+.f1 { fill: var(--c1) } .f2 { fill: var(--c2) } .f3 { fill: var(--c3) }
+.s, .s1, .s2, .s3 { fill: none; stroke: var(--soft); stroke-width: 2 }
+.s1 { stroke: var(--c1); stroke-width: 7 } .s2 { stroke: var(--c2); stroke-width: 7 } .s3 { stroke: var(--c3); stroke-width: 7 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .a-drop { animation: drop 2.4s infinite } .a-drive { animation: drive 3s infinite ease-in-out alternate }
+  .a-flow { animation: flow 3s infinite linear } .a-orbit { transform-origin: 100px 60px; animation: spin 7s infinite linear } .fast { animation-duration: 3s }
+}
+@keyframes drop {
+  0% { transform: translateY(-50px); animation-timing-function: cubic-bezier(.5, 0, 1, .6) }
+  30%, 58%, 75%, 100% { transform: translateY(36px) }
+  30% { animation-timing-function: cubic-bezier(0, .5, .5, 1) } 44% { transform: translateY(12px); animation-timing-function: cubic-bezier(.5, 0, 1, .5) }
+  58% { animation-timing-function: cubic-bezier(0, .5, .5, 1) } 66% { transform: translateY(29px); animation-timing-function: cubic-bezier(.5, 0, 1, .5) }
+}
+@keyframes drive { to { transform: translateX(38px) } }
+@keyframes flow { to { transform: translateX(-120px) } }
+@keyframes spin { to { transform: rotate(1turn) } }
+
+.status { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 2rem; color: var(--soft); pointer-events: none }
+.hud { position: absolute; inset: auto 0 0; padding: 1rem clamp(1rem, 4vw, 3rem) calc(1rem + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .8rem; pointer-events: none }
+.hud > * { pointer-events: auto }
+.help { max-width: 26rem; pointer-events: none; line-height: 1.4; text-shadow: 0 0 8px var(--bg), 0 0 2px var(--bg) }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem }
+.actions button, .actions a, .pads button, dialog button { min-height: 44px; padding: .5rem 1.1rem; border: 0; border-radius: var(--radius); background: color-mix(in srgb, var(--bg), var(--ink) 16%); color: var(--ink); text-decoration: none; display: inline-flex; align-items: center }
+.actions button:hover, .actions a:hover, dialog button:hover { background: color-mix(in srgb, var(--bg), var(--ink) 28%) }
+.prompt { position: absolute; left: 50%; bottom: calc(100% + .5rem); translate: -50% 0; white-space: nowrap; min-height: 48px; padding: .6rem 1.4rem; border: 0; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font-weight: 700 }
+.pads { display: none; width: 100%; justify-content: space-between; user-select: none; -webkit-user-select: none; touch-action: none }
+.pads button { width: 64px; height: 64px; justify-content: center; font-size: 1.3rem; touch-action: none }
+.pads button:nth-child(2) { margin: 0 auto 0 .5rem } .pads button:nth-child(3) { margin-right: .5rem }
+@media (pointer: coarse) { .pads { display: flex } }
+
+main { padding: 0 clamp(1rem, 4vw, 3rem) 5rem; max-width: 84rem; margin: auto }
+main > section { padding-top: clamp(4rem, 10vw, 8rem) }
+h2 { font-weight: 800; font-size: clamp(1.9rem, 4.5vw, 3.4rem); letter-spacing: -.03em; margin-bottom: 2rem }
+h3 { font-weight: 700; font-size: 1.2rem }
+.meta { color: var(--soft); margin: .4rem 0 .8rem }
+article ul { padding-left: 1.1rem; max-width: 62ch }
+.cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem }
+.cards article { grid-column: span 2; padding: 1.5rem; border-radius: var(--radius); background: var(--ground) }
+.cards .wide { grid-column: span 3; padding: 2rem }
+.cards .wide h3 { font-size: 1.7rem }
+.cards article:last-child { grid-column: span 4 }
+.cards p:last-child { max-width: 60ch }
+[data-theme=lowpoly] .cards .meta { color: var(--ink) }
+#experience article { padding: 1.6rem 0; border-top: 2px solid var(--ground); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); grid-template-rows: auto 1fr; gap: 0 2rem }
+#experience article ul { grid-area: 1 / 2 / 3 }
+dl { display: grid; grid-template-columns: 9rem 1fr; gap: 1.2rem 1rem }
+dt { color: var(--soft) }
+dd ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .2rem 1.6rem; font-size: 1.35rem; font-weight: 600; line-height: 1.35 }
+#contact p { max-width: 40rem; font-size: 1.2rem }
+.links { display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; margin-top: 1.2rem }
+.links a { overflow-wrap: anywhere; font-weight: 700; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px }
+
+dialog { margin: auto; width: min(34rem, calc(100vw - 2rem)); padding: 2rem; border: 0; border-radius: var(--radius); background: var(--bg); color: var(--ink); box-shadow: 0 0 0 2px var(--accent) }
+dialog::backdrop { background: rgb(0 0 0 / .55) }
+dialog h2, dialog h3 { font-size: 1.6rem; margin-bottom: .5rem }
+dialog form { margin-top: 1.5rem }
+
+@media (max-width: 860px) {
+  .bar { gap: .6rem; flex-wrap: wrap; justify-content: space-between }
+  .bar nav { order: 3; width: 100%; margin: 0; justify-content: space-between; font-size: .95rem }
+  .worlds { grid-template-columns: 1fr 1fr }
+  .menu { padding-top: 8rem }
+  .cards article, .cards .wide, .cards article:last-child { grid-column: 1 / -1; padding: 1.4rem }
+  #experience article { display: block }
+  dl { grid-template-columns: 1fr; gap: .3rem } dd { margin-bottom: 1rem }
+  .hud { justify-content: start }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .worlds a { transition: none } }

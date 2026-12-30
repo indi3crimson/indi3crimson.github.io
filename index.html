@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="crimson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prashant Maharana, Senior Flutter Engineer</title>
+<meta name="description" content="Senior Flutter engineer in Gurugram, India. Explore my work through four physics worlds, or just scroll.">
+<meta property="og:title" content="Prashant Maharana, Senior Flutter Engineer">
+<meta property="og:description" content="Four physics worlds and the work behind them.">
+<meta property="og:url" content="https://indi3crimson.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23e11d48'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>try { document.documentElement.dataset.theme = localStorage.theme || 'crimson' } catch {}</script>
+<script type="module" src="src/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to the work</a>
+
+<header class="bar">
+  <a class="brand" href="#menu">indi3crimson</a>
+  <nav aria-label="Sections">
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <fieldset class="themes">
+    <legend class="sr">Theme</legend>
+    <label title="Dark crimson"><input type="radio" name="theme" value="crimson"><span class="sr">Dark crimson</span></label>
+    <label title="Clean and light"><input type="radio" name="theme" value="studio"><span class="sr">Clean and light</span></label>
+    <label title="Neon"><input type="radio" name="theme" value="neon"><span class="sr">Neon</span></label>
+    <label title="Retro low-poly"><input type="radio" name="theme" value="lowpoly"><span class="sr">Retro low-poly</span></label>
+  </fieldset>
+</header>
+
+<section class="hero" id="menu" data-state="menu">
+  <canvas id="stage" tabindex="0" aria-label="Interactive physics scene. The same content is available as text below."></canvas>
+
+  <div class="menu">
+    <div class="intro">
+      <h1>Prashant Maharana</h1>
+      <p>Senior Flutter engineer in Gurugram, India. Pick a world and break something, or scroll down for the work.</p>
+    </div>
+    <ul class="worlds">
+      <li><a href="#playground">
+        <svg viewBox="0 0 200 120" aria-hidden="true"><g class="a-drop"><rect x="84" y="14" width="30" height="30" rx="4" class="f1"/></g><rect x="50" y="80" width="30" height="30" rx="4" class="f2"/><rect x="84" y="80" width="30" height="30" rx="4" class="f3"/><rect x="118" y="80" width="30" height="30" rx="4" class="f2"/><path d="M20 111H180" class="s"/></svg>
+        <strong>Playground</strong><span>Grab, stack and throw my skills and projects.</span></a></li>
+      <li><a href="#drive">
+        <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M10 100H110L160 70V100H190" class="s"/><g class="a-drive"><rect x="24" y="72" width="44" height="14" rx="4" class="f1"/><rect x="34" y="60" width="22" height="14" rx="4" class="f3"/><circle cx="34" cy="90" r="8" class="f2"/><circle cx="58" cy="90" r="8" class="f2"/></g></svg>
+        <strong>Drive</strong><span>Take a car through my career and hit things.</span></a></li>
+      <li><a href="#fluid">
+        <svg viewBox="0 0 200 120" aria-hidden="true"><g class="a-flow"><path d="M-40 40Q-10 10 20 40T80 40T140 40T200 40T260 40" class="s1"/><path d="M-40 62Q-10 32 20 62T80 62T140 62T200 62T260 62" class="s2"/><path d="M-40 84Q-10 54 20 84T80 84T140 84T200 84T260 84" class="s3"/></g></svg>
+        <strong>Fluid</strong><span>Stir a live fluid that spells things out.</span></a></li>
+      <li><a href="#orbit">
+        <svg viewBox="0 0 200 120" aria-hidden="true"><ellipse cx="100" cy="60" rx="46" ry="46" class="s"/><ellipse cx="100" cy="60" rx="26" ry="26" class="s"/><circle cx="100" cy="60" r="11" class="f1"/><g class="a-orbit"><circle cx="146" cy="60" r="7" class="f3"/></g><g class="a-orbit fast"><circle cx="126" cy="60" r="4" class="f2"/></g></svg>
+        <strong>Orbit</strong><span>Fling comets around a gravity-bound system.</span></a></li>
+    </ul>
+  </div>
+
+  <p class="status" role="status"></p>
+
+  <div class="hud">
+    <p class="help"></p>
+    <button class="prompt" type="button" hidden></button>
+    <div class="actions"></div>
+    <div class="pads" hidden>
+      <button type="button" data-key="ArrowLeft" aria-label="Steer left">◀</button>
+      <button type="button" data-key="ArrowRight" aria-label="Steer right">▶</button>
+      <button type="button" data-key="ArrowDown" aria-label="Reverse">▼</button>
+      <button type="button" data-key="ArrowUp" aria-label="Accelerate">▲</button>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="cards">
+      <article id="akbar" data-project="Akbar Travels" class="wide">
+        <h3>Akbar Travels</h3>
+        <p class="meta">Flutter, at Kellton</p>
+        <p>A travel booking app with more than a million downloads. I led its UI and UX modernisation end to end and helped set the mobile architecture it runs on.</p>
+      </article>
+      <article id="sasai" data-project="Sasai Fintech" class="wide">
+        <h3>Sasai Fintech</h3>
+        <p class="meta">Flutter, at Kellton</p>
+        <p>Payments at scale: state management and API layers supporting 500K+ transactions a month, with biometric sign-in, QR scanning and secure payment flows. Transaction failures came down by 10%.</p>
+      </article>
+      <article id="levelup" data-project="LevelUp Daily">
+        <h3>LevelUp Daily</h3>
+        <p class="meta">Flutter, Drift. In progress</p>
+        <p>A gamified activity tracker for Android, with themed profiles for jogging, cycling, sports, office attendance and anything you make up. Everything stays on the phone.</p>
+      </article>
+      <article id="morshop" data-project="MorShop">
+        <h3>MorShop</h3>
+        <p class="meta">Flutter, Firebase. 2021 to 2022</p>
+        <p>An e-commerce app with catalogue, cart, local store discovery, scheduled delivery, push notifications and real-time order tracking.</p>
+      </article>
+      <article id="purchaz" data-project="Purchaz">
+        <h3>Purchaz</h3>
+        <p class="meta">Flutter, Firebase. 2020</p>
+        <p>A B2B marketplace that connects businesses directly with manufacturers for bulk ordering, inventory and shipment tracking.</p>
+      </article>
+      <article id="iorg" data-project="iORG">
+        <h3>iORG</h3>
+        <p class="meta">Android, Kotlin, Java, Room. 2019</p>
+        <p>An offline-first Android app for local data management, with camera-assisted capture and coroutines doing the background work.</p>
+      </article>
+      <article id="ediary" data-project="eDiary">
+        <h3>eDiary</h3>
+        <p class="meta">JavaFX, MySQL. 2018</p>
+        <p>A desktop app for tracking activities, schedules and time. Where it all started.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <article id="kellton" data-job="Kellton">
+      <h3>Senior Software Engineer, Kellton</h3>
+      <p class="meta">March 2022 to now, Gurugram</p>
+      <ul>
+        <li>Architected and shipped Flutter apps for Akbar Travels and Sasai Fintech.</li>
+        <li>Set up code and architecture reviews that cut production defects by 20% and got us to two or more releases a month.</li>
+        <li>Mentored three or more junior developers.</li>
+      </ul>
+    </article>
+    <article id="effcon" data-job="EFFCON">
+      <h3>Software Engineer, EFFCON</h3>
+      <p class="meta">February 2020 to February 2022, Raipur</p>
+      <ul>
+        <li>Moved legacy web and e-commerce platforms to Django and Python, reducing security vulnerabilities by 20%.</li>
+        <li>Owned the full lifecycle, from requirements to post-release support, across 10+ releases.</li>
+        <li>Built native Android integrations in Java and Kotlin.</li>
+      </ul>
+    </article>
+    <article id="degree">
+      <h3>B.E. in Computer Science and Engineering</h3>
+      <p class="meta">2016 to 2020, Central College of Engineering &amp; Management, Raipur</p>
+    </article>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl>
+      <dt>Mobile</dt><dd><ul><li>Flutter</li><li>Dart</li><li>Kotlin</li><li>Java</li><li>Android</li><li>Jetpack Compose</li></ul></dd>
+      <dt>State</dt><dd><ul><li>Bloc</li><li>Riverpod</li><li>Provider</li><li>GetX</li></ul></dd>
+      <dt>Data</dt><dd><ul><li>Firebase</li><li>REST APIs</li><li>Room</li><li>MySQL</li></ul></dd>
+      <dt>Also</dt><dd><ul><li>Python</li><li>Django</li><li>JavaScript</li><li>Figma</li></ul></dd>
+      <dt>Learning</dt><dd><ul><li>Unity</li><li>Blender</li></ul></dd>
+    </dl>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Mobile architecture, open source, or 3D and game design. I'm happy to talk about any of it.</p>
+    <p class="links">
+      <a href="mailto:prashant.maharana.official@gmail.com">prashant.maharana.official@gmail.com</a>
+      <a href="https://www.linkedin.com/in/prashant-maharana/">LinkedIn</a>
+      <a href="https://github.com/indi3crimson">GitHub</a>
+    </p>
+  </section>
+</main>
+
+<dialog id="detail" aria-label="Details">
+  <div></div>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+</body>
+</html>

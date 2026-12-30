@@ -1,0 +1,105 @@
+const $ = (s) => document.querySelector(s);
+const hero = $('.hero'), status = $('.status'), prompt = $('.prompt'), pads = $('.pads'), dialog = $('#detail');
+const WORLDS = ['playground', 'drive', 'fluid', 'orbit'];
+let stage, current, wanted;
+
+// --- UI the worlds can talk to -------------------------------------------
+const ui = {
+  /** Shows the page's own markup for an id, so content is written once. */
+  open(id) {
+    const copy = document.getElementById(id).cloneNode(true);
+    copy.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+    dialog.firstElementChild.replaceChildren(...copy.childNodes);
+    stage.keys.clear();
+    dialog.showModal();
+  },
+  prompt(text, action) {
+    prompt.hidden = !text;
+    prompt.textContent = text ?? '';
+    prompt.onclick = action;
+  },
+};
+
+// --- Themes ----------------------------------------------------------------
+const root = document.documentElement;
+const radios = [...document.querySelectorAll('[name=theme]')];
+const saved = radios.find((r) => r.value === root.dataset.theme) ?? radios[0];
+saved.checked = true;
+root.dataset.theme = saved.value;
+for (const r of radios) r.onchange = () => {
+  root.dataset.theme = r.value;
+  try { localStorage.theme = r.value } catch {}
+  stage?.applyTheme();
+};
+
+// --- Menu and worlds, driven by the URL hash so Back works -----------------
+function setState(state, message = '') {
+  hero.dataset.state = state;
+  status.textContent = message;
+}
+
+async function start(name) {
+  if (name === current) return;
+  wanted = name;
+  current = null;
+  stage?.unmount();
+  setState('loading', 'Loading…');
+  try {
+    const [{ createStage }, world] = await Promise.all([
+      import('./stage.js'), import(`./worlds/${name}.js`), document.fonts.load('700 40px Unbounded'),
+    ]);
+    if (wanted !== name) return;
+    stage ??= createStage($('#stage'), ui);
+    setState('playing');
+    const live = await stage.mount(world.create);
+    if (!live) return;
+    current = name;
+    $('.help').textContent = live.help;
+    $('.actions').replaceChildren(
+      ...live.actions.map(([label, run]) => Object.assign(document.createElement('button'), { type: 'button', textContent: label, onclick: run })),
+      Object.assign(document.createElement('a'), { href: '#menu', textContent: 'Menu' }),
+    );
+    pads.hidden = name !== 'drive';
+    $('#stage').focus({ preventScroll: true });
+  } catch (err) {
+    if (wanted !== name) return;
+    console.error(err);
+    stage?.unmount();
+    setState('error', 'This world needs WebGL 2, and it could not start here. Everything it shows is in the sections below.');
+  }
+}
+
+function route() {
+  const name = location.hash.slice(1);
+  if (WORLDS.includes(name)) {
+    scrollTo({ top: 0, behavior: 'instant' });
+    start(name);
+  } else if (name === '' || name === 'menu') {
+    wanted = current = null;
+    stage?.unmount();
+    ui.prompt();
+    setState('menu');
+  }
+}
+addEventListener('hashchange', route);
+route();
+
+// --- Keyboard and touch pads -----------------------------------------------
+const GAME_KEYS = /^(Arrow(Up|Down|Left|Right)|Key[WASDR]|Space)$/;
+addEventListener('keydown', (e) => {
+  if (!stage?.running || dialog.open || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('a, button, input')) return;
+  if (e.code === 'Enter' && !prompt.hidden) {
+    e.preventDefault(); // or the same key press would hit the dialog's Close button
+    return prompt.click();
+  }
+  if (!GAME_KEYS.test(e.code) || !stage.usesKeys) return;
+  e.preventDefault();
+  stage.keys.add(e.code);
+});
+addEventListener('keyup', (e) => stage?.keys.delete(e.code));
+addEventListener('blur', () => stage?.keys.clear());
+for (const b of pads.children) {
+  b.onpointerdown = (e) => { b.setPointerCapture(e.pointerId); stage.keys.add(b.dataset.key) };
+  b.onpointerup = b.onpointercancel = () => stage.keys.delete(b.dataset.key);
+  b.oncontextmenu = (e) => e.preventDefault();
+}
